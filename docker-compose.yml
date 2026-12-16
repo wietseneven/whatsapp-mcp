@@ -14,6 +14,8 @@ services:
       - MEDIA_AUTO_DOWNLOAD_FROM_HISTORY=${MEDIA_AUTO_DOWNLOAD_FROM_HISTORY:-false}
       - MEDIA_AUTO_DOWNLOAD_MAX_SIZE_MB=${MEDIA_AUTO_DOWNLOAD_MAX_SIZE_MB:-10}
       - MEDIA_AUTO_DOWNLOAD_TYPES=${MEDIA_AUTO_DOWNLOAD_TYPES:-image,audio,sticker}
+      - SEND_MEDIA_MAX_SIZE_MB=${SEND_MEDIA_MAX_SIZE_MB:-64}
+      - SEND_MEDIA_ALLOW_PRIVATE_URLS=${SEND_MEDIA_ALLOW_PRIVATE_URLS:-false}
     volumes:
       # persist WhatsApp session and message database
       - ./data:/app/data

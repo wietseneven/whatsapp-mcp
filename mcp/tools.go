@@ -89,6 +89,46 @@ func (m *MCPServer) registerTools() {
 		m.handleSendMessage,
 	)
 
+	// 5b. send media (image, video, audio, document)
+	m.server.AddTool(
+		mcp.NewTool("send_media",
+			mcp.WithDescription("Send an image, video, audio file, voice note or document to a WhatsApp chat (DM or group). "+
+				"Give the file as exactly one of: url (public http/https link the server downloads), base64_data (file contents, bare base64 or a data: URL), "+
+				"or media_message_id (forward media already stored from an earlier message, e.g. from get_chat_messages). "+
+				"JPEG/PNG are sent as photos and MP4 as video; other formats (GIF, WebP, MOV, PDF, ...) arrive as a document."),
+			mcp.WithString("chat_jid",
+				mcp.Required(),
+				mcp.Description("recipient chat JID from find_chat or list_chats"),
+			),
+			mcp.WithString("url",
+				mcp.Description("public http(s) URL of the file to send"),
+			),
+			mcp.WithString("base64_data",
+				mcp.Description("file contents as base64 or a data: URL"),
+			),
+			mcp.WithString("media_message_id",
+				mcp.Description("ID of an earlier message whose stored media should be sent again"),
+			),
+			mcp.WithString("caption",
+				mcp.Description("optional text shown with the image, video or document"),
+			),
+			mcp.WithString("file_name",
+				mcp.Description("file name shown for documents (default: taken from the URL or stored media)"),
+			),
+			mcp.WithString("mime_type",
+				mcp.Description("MIME type, e.g. image/jpeg; detected from the file when omitted"),
+			),
+			mcp.WithString("media_type",
+				mcp.Description("force how it is sent: image, video, audio or document (default: from the MIME type). Use document to send a photo uncompressed."),
+				mcp.Enum("image", "video", "audio", "document"),
+			),
+			mcp.WithBoolean("voice_note",
+				mcp.Description("send audio as a voice note; the file must be OGG/Opus"),
+			),
+		),
+		m.handleSendMedia,
+	)
+
 	// 6. load more messages on-demand
 	m.server.AddTool(
 		mcp.NewTool("load_more_messages",
